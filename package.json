@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-ebook-reader",
+  "version": "1.0.0",
+  "description": "Zero-dependency EPUB 2/3 binary archive parser & reflowable digital book reader featuring native PKZIP Central Directory extraction, OPF/NCX/Nav manifest resolution, XHTML sanitization, bookmarks, annotations, and full-book search.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}

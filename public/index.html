@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-ebook-reader | @jmjlabs Native EPUB 2/3 Binary Unpacker &amp; Reader</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="reader-shell theme-paper" id="reader-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-ebook-reader</h1>
+      </div>
+
+      <div class="controls">
+        <label class="btn-primary file-btn">
+          Open .epub File <input id="epub-file-input" type="file" accept=".epub,application/epub+zip" hidden />
+        </label>
+        <button type="button" id="download-sample-btn" class="btn-outline">Download Sample .epub</button>
+        <select id="theme-select" aria-label="Reading Theme">
+          <option value="paper" selected>Paper (#FAF9F6)</option>
+          <option value="sepia">Warm Sepia</option>
+          <option value="charcoal">Night Charcoal</option>
+        </select>
+        <select id="font-select" aria-label="Typeface">
+          <option value="serif" selected>Editorial Serif</option>
+          <option value="sans">Clean Sans</option>
+          <option value="mono">Systems Mono</option>
+        </select>
+        <button type="button" id="font-dec-btn" class="btn-outline">A-</button>
+        <button type="button" id="font-inc-btn" class="btn-outline">A+</button>
+        <button type="button" id="bookmark-btn" class="btn-outline">+ Bookmark</button>
+      </div>
+    </header>
+
+    <div class="reader-grid">
+      <aside class="sidebar">
+        <div class="book-meta">
+          <strong id="book-title">Loading...</strong>
+          <div id="book-author" class="meta-sub"></div>
+        </div>
+
+        <input id="book-search" type="search" placeholder="Search across all chapters..." aria-label="Search Book" />
+        <div id="search-hits" class="side-list" style="display:none"></div>
+
+        <div class="side-heading">TABLE OF CONTENTS</div>
+        <div id="toc-list" class="side-list"></div>
+
+        <div class="side-heading">BOOKMARKS &amp; HIGHLIGHTS</div>
+        <div id="bookmarks-list" class="side-list"></div>
+      </aside>
+
+      <main class="reading-pane">
+        <article id="chapter-viewport" class="chapter-viewport font-serif"></article>
+
+        <footer class="chapter-nav">
+          <button type="button" id="prev-ch-btn" class="btn-outline">&larr; Previous Chapter</button>
+          <div class="progress-info">
+            <span id="chapter-indicator">Chapter 1 / 1</span>
+            <button type="button" id="highlight-sel-btn" class="btn-outline">Save Selected Quote</button>
+          </div>
+          <button type="button" id="next-ch-btn" class="btn-outline">Next Chapter &rarr;</button>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
